@@ -76,4 +76,14 @@ export const CSS = `
 .ov-import { padding: 8px 0; color: #b8bcbf; font-size: 12px; line-height: 1.6; display: flex; flex-direction: column; gap: 6px; }
 .ov-textarea { min-height: 90px; resize: vertical; font-family: Consolas, monospace; }
 .ov-empty { color: #8b929a; padding: 4px 0; }
+.ov-row:not(.ov-version) .ov-version-name { color: #dcdedf; min-width: 120px; }
+.ov-tag.ov-patch { background: rgba(255,196,0,0.14); color: #ffc82c; cursor: pointer; }
+.ov-tag.ov-patch:hover { background: rgba(255,196,0,0.25); }
+.ov-btn.ov-asking { background: linear-gradient(90deg, #d9822b, #c4502a); }
+.ov-status.ov-notice { margin: 8px 14px 0; padding: 8px 10px; background: rgba(91,163,43,0.15); color: #c6e5a0; border-radius: 2px; font-size: 12px; line-height: 1.5; }
+.ov-foot .ov-error { color: #ff8a80; }
+.ov-bar { height: 4px; background: rgba(255,255,255,0.08); border-radius: 2px; overflow: hidden; }
+.ov-bar-fill { height: 100%; background: linear-gradient(90deg, #06bfff, #2d73ff); transition: width 0.5s; }
+.ov-bar-busy { animation: ov-busy 1.2s ease-in-out infinite alternate; }
+@keyframes ov-busy { from { margin-left: 0; } to { margin-left: 70%; } }
 `;

@@ -244,6 +244,17 @@ export function forThisOS(d: Depot): boolean {
 	return d.oslist.split(',').map((s) => s.trim()).includes(currentOS());
 }
 
-export function downloadCommand(appid: number, depot: string, manifest: string) {
-	return `download_depot ${appid} ${depot} ${manifest}`;
+/** With a delta manifest Steam only downloads the files that differ from it. */
+export function downloadCommand(appid: number, depot: string, manifest: string, delta?: string) {
+	return `download_depot ${appid} ${depot} ${manifest}` + (delta && delta !== manifest ? ' ' + delta : '');
+}
+
+/** Sets Steam's update setting for the game. 1 is "only update this game when I launch it". */
+export function setUpdateOnLaunch(appid: number): boolean {
+	try {
+		steam().Apps.SetAppAutoUpdateBehavior(appid, 1);
+		return true;
+	} catch {
+		return false;
+	}
 }

@@ -1,3 +1,4 @@
+import { t } from './i18n';
 // Puts the "Old versions" button next to the Play/Install button on a game's library page.
 
 import { appActionButtonClasses, Millennium } from 'millennium';
@@ -136,8 +137,11 @@ function addButton(doc: Document, anchor: Element) {
 	ensureStyle(doc);
 	const button = doc.createElement('button');
 	button.className = BUTTON_CLASS;
-	button.title = 'Download an older version of this game';
-	button.innerHTML = ICON + '<span>Old versions</span>';
+	button.title = t('buttonTitle');
+	button.innerHTML = ICON;
+	const label = doc.createElement('span');
+	label.textContent = t('buttonLabel');
+	button.appendChild(label);
 	button.addEventListener('click', (e) => {
 		e.preventDefault();
 		e.stopPropagation();

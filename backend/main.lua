@@ -3,32 +3,10 @@ local millennium = require("millennium")
 local fs         = require("fs")
 local cjson      = require("json")
 
--- Reads a whole text file, or nil if it can't be opened.
-local function read_file(path)
-    local f = io.open(path, "rb")
-    if not f then return nil end
-    local data = f:read("*a")
-    f:close()
-    return data
-end
-
--- All Steam library folders, read from libraryfolders.vdf. The main Steam folder is always first.
-local function library_folders()
-    local steam = millennium.steam_path()
-    local folders = { steam }
-    local vdf = read_file(fs.join(steam, "steamapps", "libraryfolders.vdf"))
-    if vdf then
-        for path in vdf:gmatch('"path"%s*"([^"]+)"') do
-            path = path:gsub("\\\\", "\\")
-            local seen = false
-            for _, p in ipairs(folders) do
-                if p:lower() == path:lower() then seen = true end
-            end
-            if not seen then table.insert(folders, path) end
-        end
-    end
-    return folders
-end
+local common     = require("common")
+local read_file  = common.read_file
+local install    = require("install")
+local http       = require("http")
 
 -- Finds the "InstalledDepots" block of an appmanifest and returns { [depotid] = manifestid }.
 local function parse_installed_depots(acf)
@@ -64,27 +42,25 @@ end
 ---@return string
 function GetLocalInfo(appid)
     appid = tostring(math.floor(tonumber(appid) or 0))
-    local info = { installed = {}, installdir = nil, library = nil, downloads = {} }
+    local info = { installed = {}, downloads = {}, backups = install.list_backups(appid) }
 
-    for _, lib in ipairs(library_folders()) do
-        local acf = read_file(fs.join(lib, "steamapps", "appmanifest_" .. appid .. ".acf"))
-        if acf then
-            info.installed = parse_installed_depots(acf)
-            info.library = lib
-            local dir = acf:match('"installdir"%s*"([^"]+)"')
-            if dir then info.installdir = fs.join(lib, "steamapps", "common", dir) end
-            break
-        end
+    local lib, acf, installdir = common.find_app(appid)
+    if acf then
+        info.installed = parse_installed_depots(acf)
+        info.library = lib
+        info.installdir = installdir
+        info.lastupdated = tonumber(acf:match('"LastUpdated"%s*"(%d+)"'))
     end
 
     -- download_depot always writes into the main Steam folder
-    local content = fs.join(millennium.steam_path(), "steamapps", "content", "app_" .. appid)
-    if fs.is_directory(content) then
-        local entries = fs.list(content) or {}
-        for _, e in ipairs(entries) do
-            local depot = e.is_directory and e.name:match("^depot_(%d+)$")
-            if depot then
-                table.insert(info.downloads, { depot = depot, path = e.path })
+    local content = common.content_folder(appid)
+    local marks = install.read_marks(appid)
+    for _, e in ipairs(fs.list(content) or {}) do
+        local depot = e.is_directory and e.name:match("^depot_(%d+)$")
+        if depot then
+            local files, bytes = install.folder_stats(e.path)
+            if files > 0 then
+                table.insert(info.downloads, { depot = depot, path = e.path, manifest = marks[depot], files = files, bytes = bytes })
             end
         end
     end
@@ -127,7 +103,7 @@ function GetSeenManifests(depots)
     local cache = fs.join(millennium.steam_path(), "depotcache")
     for _, e in ipairs(fs.list(cache) or {}) do
         local depot, gid = (e.name or ""):match("^(%d+)_(%d+)%.manifest$")
-        if depot then add(depot, gid, nil, "depotcache") end
+        if depot then add(depot, gid, fs.last_write_time(e.path), "depotcache") end
     end
 
     if #found == 0 then return "[]" end
@@ -141,6 +117,90 @@ end
 function GetContentFolder(appid)
     appid = tostring(math.floor(tonumber(appid) or 0))
     return fs.join(millennium.steam_path(), "steamapps", "content", "app_" .. appid)
+end
+
+local function clean_appid(appid)
+    return tostring(math.floor(tonumber(appid) or 0))
+end
+
+---@ffi
+---Size of a download_depot folder so far, for the progress bar. JSON { files, bytes }.
+---@param appid number
+---@param depot string
+---@return string
+function GetDownloadSize(appid, depot)
+    local d = tostring(depot):match("^%d+$")
+    if not d then return '{"files":0,"bytes":0}' end
+    local files, bytes = install.folder_stats(fs.join(common.content_folder(clean_appid(appid)), "depot_" .. d))
+    return cjson.encode({ files = files, bytes = bytes })
+end
+
+---@ffi
+---Remembers which manifest a finished download folder holds.
+---@param appid number
+---@param depot string
+---@param manifest string
+---@return boolean
+function MarkDownload(appid, depot, manifest)
+    if not tostring(depot):match("^%d+$") or not tostring(manifest):match("^%d+$") then return false end
+    return install.write_mark(clean_appid(appid), depot, manifest)
+end
+
+---@ffi
+---Starts moving downloaded depots into the game folder, backing up what they replace.
+---@param appid number
+---@param depots string comma separated depot ids
+---@param label string
+---@return string
+function InstallStart(appid, depots, label)
+    return install.start_install(clean_appid(appid), depots, tostring(label or ""))
+end
+
+---@ffi
+---Starts putting a backup back into the game folder.
+---@param appid number
+---@param backup string
+---@return string
+function RestoreStart(appid, backup)
+    return install.start_restore(clean_appid(appid), backup)
+end
+
+---@ffi
+---Does about a second of an install or restore. Call until done is true.
+---@param id number
+---@return string
+function JobStep(id)
+    return install.step(id)
+end
+
+---@ffi
+---Deletes a backup folder.
+---@param appid number
+---@param backup string
+---@return boolean
+function DeleteBackup(appid, backup)
+    return install.delete_backup(clean_appid(appid), backup)
+end
+
+---@ffi
+---Gets the game's announcements from Steam's public news API, to name versions after patches.
+---@param appid number
+---@return string
+function GetNews(appid)
+    local url = "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=" .. clean_appid(appid)
+        .. "&count=500&maxlength=1&feeds=steam_community_announcements&format=json"
+    local res, err = http.get(url, { timeout = 20, user_agent = "Old Versions Steam plugin" })
+    if not res or res.status ~= 200 then
+        return cjson.encode({ error = err or ("HTTP " .. tostring(res and res.status)) })
+    end
+    local ok, data = pcall(cjson.decode, res.body)
+    if not ok or type(data) ~= "table" or not data.appnews then return '{"error":"bad response"}' end
+    local items = {}
+    for _, n in ipairs(data.appnews.newsitems or {}) do
+        table.insert(items, { title = n.title, date = n.date, url = n.url, tags = n.tags })
+    end
+    if #items == 0 then return '{"items":[]}' end
+    return cjson.encode({ items = items })
 end
 
 local function on_load()
