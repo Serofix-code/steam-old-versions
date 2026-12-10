@@ -6,11 +6,23 @@ I made it because I didn't want to open a separate tool every time I need an old
 
 ## What it shows
 
-- Every depot of the game, with OS, language or DLC info and size.
-- The current manifest of every branch Steam lists for the game, including old public branches like `2_13_old` when the developer keeps them around.
-- Which manifest you have installed right now.
-- A local history. Every manifest the plugin sees in Steam's app info gets saved, so the list grows over time as the game updates.
-- A box to paste any manifest ID yourself, and a link to that depot's manifest page on SteamDB so you can look up older IDs in your browser. The plugin never fetches anything from SteamDB on its own.
+The panel has three tabs.
+
+- **Versions** lists every branch Steam still has for the game, like `public` or old ones such as `2_13_old` when the developer keeps them around. Download gets the whole version: the game files plus the languages and DLC you have installed, one depot after another. Below that is every known version of the game files, newest first.
+- **Languages** has the voice and text depots, so they don't clutter the version list.
+- **DLC** has the DLC depots.
+
+Depots for other platforms are hidden unless you tick the box.
+
+Where the versions come from:
+
+- Steam's app info, for the branches.
+- Your installed game.
+- Steam's own content log and depotcache on your PC, so versions you had installed before show up with a date.
+- SteamDB, but only when you do it. Open a depot, click "Import the full list from SteamDB", open the page in your browser, copy the manifests table and paste it in. That gives you the whole history, often back to the game's release. The plugin never fetches anything from SteamDB on its own.
+- Any manifest ID you paste yourself.
+
+Everything it finds is saved, so the list keeps growing.
 
 ## Install
 
@@ -20,7 +32,7 @@ I made it because I didn't want to open a separate tool every time I need an old
 
 ## Use
 
-Open a game in your library, click **Old versions**, open a depot and hit **Download** on the version you want. You need to own the game. Steam can't download manifests from branches you have no access to, and very old manifests are sometimes gone from Steam's servers.
+Open a game in your library, click **Old versions** and hit **Download** on the version you want. You need to own the game. Steam can't download manifests from branches you have no access to, and very old manifests are sometimes gone from Steam's servers.
 
 Downloads go to `Steam\steamapps\content\app_<appid>\depot_<depotid>`. Your installed game isn't touched. To play the old version, back up your game folder and copy the downloaded files over it, and set the game to "only update when I launch it" so Steam doesn't update it right back.
 
