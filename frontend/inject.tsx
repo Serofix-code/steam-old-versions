@@ -56,7 +56,7 @@ function closePanel() {
 
 function position(container: HTMLElement, button: HTMLElement, win: Window) {
 	const r = button.getBoundingClientRect();
-	const width = Math.min(520, win.innerWidth - 20);
+	const width = Math.min(640, win.innerWidth - 20);
 	container.style.width = width + 'px';
 	container.style.left = Math.max(10, Math.min(r.left, win.innerWidth - width - 10)) + 'px';
 	const below = win.innerHeight - r.bottom - 16;

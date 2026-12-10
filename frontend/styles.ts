@@ -15,7 +15,7 @@ export const CSS = `
 .ov-button svg { width: 16px; height: 16px; fill: currentColor; }
 
 .ov-panel {
-	position: fixed; z-index: 10000; width: 520px; max-height: 70vh;
+	position: fixed; z-index: 10000; width: 640px; max-height: 75vh;
 	display: flex; flex-direction: column;
 	background: #23262e; color: #dcdedf; border-radius: 4px;
 	box-shadow: 0 10px 40px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.06);
@@ -35,6 +35,7 @@ export const CSS = `
 .ov-depot-meta { color: #8b929a; font-size: 12px; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ov-count { color: #8b929a; font-size: 12px; }
 .ov-list { padding: 0 14px 10px 32px; }
+.ov-body > .ov-list { padding-left: 14px; }
 .ov-row { display: flex; align-items: center; gap: 8px; padding: 5px 0; }
 .ov-gid { font-family: Consolas, monospace; font-size: 12px; color: #fff; }
 .ov-tags { flex: 1; min-width: 0; display: flex; gap: 4px; flex-wrap: wrap; }
@@ -60,5 +61,19 @@ export const CSS = `
 .ov-foot { padding: 10px 14px; background: #1f2229; color: #8b929a; font-size: 12px; display: flex; flex-direction: column; gap: 6px; }
 .ov-foot-row { display: flex; align-items: center; gap: 8px; }
 .ov-log { font-family: Consolas, monospace; font-size: 11px; color: #b8bcbf; white-space: pre-wrap; word-break: break-all; max-height: 80px; overflow-y: auto; }
+.ov-tabs { display: flex; align-items: center; gap: 2px; padding: 0 14px; background: #2d313b; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.ov-tab { border: none; background: none; color: #8b929a; font-family: inherit; font-size: 13px; padding: 8px 12px; cursor: pointer; border-bottom: 2px solid transparent; }
+.ov-tab:hover { color: #fff; }
+.ov-tab.ov-tab-on { color: #fff; border-bottom-color: #1a9fff; }
+.ov-check { display: flex; align-items: center; gap: 6px; color: #8b929a; font-size: 12px; cursor: pointer; }
+.ov-section { padding: 10px 14px 2px; color: #fff; font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
+.ov-hint { padding: 0 14px 6px; color: #8b929a; font-size: 12px; }
+.ov-date { width: 82px; flex-shrink: 0; color: #8b929a; font-size: 12px; }
+.ov-version .ov-version-name { color: #fff; font-weight: 600; min-width: 90px; }
+.ov-tag.ov-warn { background: rgba(255,138,128,0.15); color: #ff8a80; }
+.ov-links { padding-top: 2px; }
+.ov-btn.ov-inline { padding: 0; }
+.ov-import { padding: 8px 0; color: #b8bcbf; font-size: 12px; line-height: 1.6; display: flex; flex-direction: column; gap: 6px; }
+.ov-textarea { min-height: 90px; resize: vertical; font-family: Consolas, monospace; }
 .ov-empty { color: #8b929a; padding: 4px 0; }
 `;

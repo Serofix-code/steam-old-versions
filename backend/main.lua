@@ -93,6 +93,48 @@ function GetLocalInfo(appid)
 end
 
 ---@ffi
+---Finds manifests of the given depots that this PC has used before. Steam's content log
+---records every manifest it fetches (with a date) and depotcache keeps manifest files of
+---versions that were installed. Returns JSON: [{ depot, gid, time?, source }].
+---@param depots string comma separated depot ids
+---@return string
+function GetSeenManifests(depots)
+    local wanted = {}
+    for id in tostring(depots or ""):gmatch("%d+") do wanted[id] = true end
+
+    local found, seen = {}, {}
+    local function add(depot, gid, time, source)
+        local key = depot .. "_" .. gid
+        if not wanted[depot] or seen[key] then return end
+        seen[key] = true
+        table.insert(found, { depot = depot, gid = gid, time = time, source = source })
+    end
+
+    -- oldest log first, so the first time a manifest shows up is the date we keep
+    local logs = fs.join(millennium.steam_path(), "logs")
+    for _, name in ipairs({ "content_log.previous.txt", "content_log.txt" }) do
+        local text = read_file(fs.join(logs, name))
+        if text then
+            for line in text:gmatch("[^\n]+") do
+                local depot, gid = line:match("/depot/(%d+)/manifest/(%d+)/")
+                if depot then
+                    add(depot, gid, line:match("^%[(%d+%-%d+%-%d+ %d+:%d+:%d+)%]"), "pc")
+                end
+            end
+        end
+    end
+
+    local cache = fs.join(millennium.steam_path(), "depotcache")
+    for _, e in ipairs(fs.list(cache) or {}) do
+        local depot, gid = (e.name or ""):match("^(%d+)_(%d+)%.manifest$")
+        if depot then add(depot, gid, nil, "depotcache") end
+    end
+
+    if #found == 0 then return "[]" end
+    return cjson.encode(found)
+end
+
+---@ffi
 ---Returns the folder download_depot writes to for this app.
 ---@param appid number
 ---@return string

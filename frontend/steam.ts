@@ -223,6 +223,27 @@ export async function copyText(text: string, doc: Document = document): Promise<
 	}
 }
 
+export type DepotKind = 'game' | 'language' | 'dlc';
+
+export function depotKind(d: Depot): DepotKind {
+	if (d.dlcappid) return 'dlc';
+	if (d.language) return 'language';
+	return 'game';
+}
+
+export function currentOS(): 'windows' | 'macos' | 'linux' {
+	const p = (navigator.platform || navigator.userAgent).toLowerCase();
+	if (p.includes('mac')) return 'macos';
+	if (p.includes('linux')) return 'linux';
+	return 'windows';
+}
+
+/** True if the depot is for this computer's OS, or for every OS. */
+export function forThisOS(d: Depot): boolean {
+	if (!d.oslist) return true;
+	return d.oslist.split(',').map((s) => s.trim()).includes(currentOS());
+}
+
 export function downloadCommand(appid: number, depot: string, manifest: string) {
 	return `download_depot ${appid} ${depot} ${manifest}`;
 }
