@@ -21,6 +21,7 @@ const japanese: Strings = {
 	downloadedHint: 'download_depot で取得した、まだゲームフォルダーに入っていないファイルです。',
 	unknownVersion: '不明なバージョン',
 	files: '{0} ファイル',
+	files1: '1 ファイル',
 	installHint: '先にゲームを閉じてください。置き換えられるファイルはバックアップに移動します。',
 	installAll: 'ゲームにインストール',
 	installConfirm: 'もう一度クリックで実行',

@@ -21,6 +21,7 @@ const spanish: Strings = {
 	downloadedHint: 'Archivos que download_depot bajó para este juego y que todavía no están en la carpeta del juego.',
 	unknownVersion: 'versión desconocida',
 	files: '{0} archivos',
+	files1: '1 archivo',
 	installHint: 'Cierra el juego primero. Los archivos que se reemplazan van a una copia de seguridad.',
 	installAll: 'Instalar en el juego',
 	installConfirm: '¿Seguro? Haz clic otra vez',

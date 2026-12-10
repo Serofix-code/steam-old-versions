@@ -609,7 +609,7 @@ export function Panel({ appid, doc, onClose }: PanelProps) {
 							</span>
 							<span className="ov-tags">
 								<PatchTag patch={patch} />
-								<span className="ov-tag">{t('files', String(d.files)) + ', ' + fmtSize(d.bytes)}</span>
+								<span className="ov-tag">{t(d.files === 1 ? 'files1' : 'files', String(d.files)) + ', ' + fmtSize(d.bytes)}</span>
 							</span>
 							<button className="ov-btn" onClick={() => openFolder(d.path)}>
 								{t('openFolder')}

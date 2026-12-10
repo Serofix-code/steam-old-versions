@@ -20,6 +20,7 @@ const english = {
 	downloadedHint: 'Files that download_depot got for this game and that are not in the game folder yet.',
 	unknownVersion: 'unknown version',
 	files: '{0} files',
+	files1: '1 file',
 	installHint: 'Close the game first. Files that get replaced go to a backup.',
 	installAll: 'Install into the game',
 	installConfirm: 'Sure? Click again',

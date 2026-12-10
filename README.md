@@ -4,6 +4,10 @@ A Millennium plugin for the Steam desktop client. It puts an "Old versions" butt
 
 I made it because I didn't want to open a separate tool every time I need an older build of a game. Steam is always open anyway.
 
+![The Old versions button next to Play](docs/button.png)
+
+![The Versions tab on Cyberpunk 2077](docs/versions.png)
+
 ## What it shows
 
 The panel has three tabs.
@@ -13,6 +17,8 @@ The panel has three tabs.
 - **DLC** has the DLC depots.
 
 Depots for other platforms are hidden unless you tick the box.
+
+![The Languages tab with the SteamDB import open](docs/languages.png)
 
 Where the versions come from:
 
@@ -46,7 +52,7 @@ After installing, the plugin sets the game to "only update when I launch it". St
 
 The **Copy** button copies the `download_depot` command if you'd rather paste it into the console yourself (`steam://open/console`).
 
-The panel is in English, French, Japanese and Spanish and follows Steam's language.
+The panel is in English, French, Japanese and Spanish and follows Steam's language. English and French are tested. Japanese and Spanish aren't yet, so if something reads wrong or doesn't fit, open an issue.
 
 ## How it works
 

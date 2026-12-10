@@ -21,6 +21,7 @@ const french: Strings = {
 	downloadedHint: "Fichiers récupérés par download_depot pour ce jeu et qui ne sont pas encore dans le dossier du jeu.",
 	unknownVersion: 'version inconnue',
 	files: '{0} fichiers',
+	files1: '1 fichier',
 	installHint: "Ferme le jeu d'abord. Les fichiers remplacés vont dans une sauvegarde.",
 	installAll: 'Installer dans le jeu',
 	installConfirm: 'Sûr ? Clique encore',

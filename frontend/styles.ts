@@ -69,7 +69,8 @@ export const CSS = `
 .ov-section { padding: 10px 14px 2px; color: #fff; font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
 .ov-hint { padding: 0 14px 6px; color: #8b929a; font-size: 12px; }
 .ov-date { width: 82px; flex-shrink: 0; color: #8b929a; font-size: 12px; }
-.ov-version .ov-version-name { color: #fff; font-weight: 600; min-width: 90px; }
+.ov-version .ov-version-name { color: #fff; font-weight: 600; min-width: 90px; max-width: 40%; }
+.ov-tags { flex: 1 1 0; }
 .ov-tag.ov-warn { background: rgba(255,138,128,0.15); color: #ff8a80; }
 .ov-links { padding-top: 2px; }
 .ov-btn.ov-inline { padding: 0; }
