@@ -1,0 +1,30 @@
+[plugin]
+id = "serofix.old-versions"
+name = "Old Versions"
+version = "1.0.0"
+author = "Serofix"
+description = "Adds a button to a game's library page that downloads older versions of its depots with Steam's own download_depot command."
+
+[assets]
+resources = []
+
+[backend]
+entry = "backend/main.lua"
+sources = ["backend/**/*.lua"]
+
+[frontend]
+entry = "frontend/index.tsx"
+
+[compiler]
+# "auto" finds your Millennium install and puts the plugin in its plugins folder.
+output_path = "auto"
+
+[dev]
+auto_restart = true
+reload_steamui_when = "both"
+
+[logger]
+padding = 0
+backend_prefix  = "BCK"
+frontend_prefix = "FRT"
+webview_prefix  = "WEB"
